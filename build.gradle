@@ -26,6 +26,9 @@ dependencies {
 
 test {
     useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed'
+    }
 }
 
 jacocoTestReport {
@@ -44,4 +47,8 @@ bootJar {
 
 jar {
     enabled = false
+}
+
+configurations {
+    mockitoAgent
 }
