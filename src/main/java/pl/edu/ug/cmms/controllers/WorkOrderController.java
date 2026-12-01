@@ -1,5 +1,6 @@
 package pl.edu.ug.cmms.controllers;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import pl.edu.ug.cmms.workorder.WorkOrder;
@@ -26,7 +27,7 @@ public class WorkOrderController {
     }
 
     @PostMapping
-    public ResponseEntity<WorkOrder> createWorkOrder(@RequestBody WorkOrderRequest wor) {
+    public ResponseEntity<WorkOrder> createWorkOrder(@Valid @RequestBody WorkOrderRequest wor) {
         WorkOrder wo = this.workOrderService.create(wor);
         return ResponseEntity.created(URI.create("/api/work-orders/" + wo.id())).body(wo);
     }

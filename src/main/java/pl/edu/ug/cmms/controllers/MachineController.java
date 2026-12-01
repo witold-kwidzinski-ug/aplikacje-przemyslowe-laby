@@ -1,7 +1,9 @@
 package pl.edu.ug.cmms.controllers;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import pl.edu.ug.cmms.machine.ImportedMachineInfo;
 import pl.edu.ug.cmms.machine.Machine;
 
@@ -28,7 +30,14 @@ public class MachineController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Machine> machine(@PathVariable String id) {
-        return ResponseEntity.of(this.machines.stream().filter(m -> m.id().equals(id)).findFirst());
+        Machine machine = this.machines.stream()
+                .filter(m -> m.id().equals(id))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Machine " + id + " not found."
+                ));
+        return ResponseEntity.ok(machine);
     }
 
 }
