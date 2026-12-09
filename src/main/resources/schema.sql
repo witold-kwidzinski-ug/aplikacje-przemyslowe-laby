@@ -1,0 +1,21 @@
+
+CREATE TABLE IF NOT EXISTS machines (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    type VARCHAR(30) NOT NULL,
+    hall VARCHAR(5) NOT NULL,
+    created_at DATE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS work_orders (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    machine_id BIGINT NOT NULL,
+    type VARCHAR(30) NOT NULL,
+    priority VARCHAR(30) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    reported_at TIMESTAMP NOT NULL,
+    closed_at TIMESTAMP DEFAULT NULL,
+
+
+    FOREIGN KEY (machine_id) REFERENCES machines(id)
+);

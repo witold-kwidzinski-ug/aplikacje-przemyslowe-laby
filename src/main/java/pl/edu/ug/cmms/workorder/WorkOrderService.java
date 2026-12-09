@@ -20,19 +20,18 @@ public class WorkOrderService {
     private final Clock clock;
     private final List<Machine> machines;
 
-    public WorkOrderService(List<WorkOrder> workOrders, Clock clock, ImportedMachineInfo machines) {
+    private final WorkOrderStore workOrderStore;
+
+    public WorkOrderService(List<WorkOrder> workOrders, Clock clock, ImportedMachineInfo machines, WorkOrderStore workOrderStore) {
         this.workOrders = new ArrayList<>(workOrders);
         this.nextId = workOrders.size() + 1;
         this.clock = clock;
         this.machines = machines.machines();
+        this.workOrderStore = workOrderStore;
     }
 
     public List<WorkOrder> get(Optional<WorkOrder.WorkOrderStatus> status) {
-        if (status.isEmpty()) {
-            return this.workOrders;
-        }
-
-        return workOrders.stream().filter(w -> w.status().equals(status.get())).toList();
+        return this.workOrderStore.getAll(status);
     }
 
     public WorkOrder create(WorkOrderRequest wor) {
